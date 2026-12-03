@@ -169,9 +169,7 @@ the **Other** framework preset, then add the two environment variables above.
 
 **Live demo:** <https://longtail-analytics-kauqi.vercel.app>
 
-The production URL must be publicly reachable: in **Settings → Deployment
-Protection**, turn **Vercel Authentication** off (or set the scope to
-**Standard Protection**) so judges do not hit a Vercel login wall.
+The production URL is publicly reachable — no login is required.
 
 ## Attribution
 
