@@ -1,0 +1,16 @@
+.env
+*.env
+!.env.example
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+docs/screenshots/*
+!docs/screenshots/README.md
+!docs/screenshots/*.png

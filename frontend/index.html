@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>xStocks Long-Tail Desk</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◆</span>
+      <div>
+        <h1>xStocks Long-Tail Desk</h1>
+        <p>Tokenized stocks &amp; niche Solana pools · arbitrage, depth, wallet PnL</p>
+      </div>
+    </div>
+    <div class="controls">
+      <a class="badge cg" href="https://www.coingecko.com/en/api" target="_blank"
+         rel="noopener">Powered by CoinGecko</a>
+      <span id="modeBadge" class="badge">loading…</span>
+      <button id="connectBtn" class="btn">Connect Phantom</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="cards" id="summaryCards"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Arbitrage spread — reference vs on-chain price</h2>
+        <span class="hint">Reference: CoinGecko aggregate price. On-chain: deepest pool.</span>
+      </div>
+      <table id="spreadTable">
+        <thead><tr>
+          <th>Symbol</th><th>Issuer</th><th>Reference</th><th>On-chain</th>
+          <th>Spread</th><th>Signal</th><th>Depth @1%</th><th></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="grid2">
+      <div class="panel">
+        <div class="panel-head"><h2>Liquidity depth</h2></div>
+        <table id="liquidityTable">
+          <thead><tr><th>Symbol</th><th>DEX</th><th>Reserve</th><th>Turnover</th><th>Depth @1%</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Niche pool scout</h2>
+          <span class="hint">Long-tail high-potential screen</span>
+        </div>
+        <table id="nicheTable">
+          <thead><tr><th>Symbol</th><th>DEX</th><th>Reserve</th><th>Turnover</th><th>Score</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Historical price</h2>
+        <span class="hint" id="chartLabel">pick a row above</span>
+      </div>
+      <canvas id="chart" height="90"></canvas>
+    </section>
+
+    <section class="panel" id="portfolioPanel">
+      <div class="panel-head">
+        <h2>Wallet portfolio (Phantom)</h2>
+        <span class="hint" id="walletLabel">not connected</span>
+      </div>
+      <div class="cards" id="pnlCards"></div>
+      <table id="holdingsTable">
+        <thead><tr><th>Asset</th><th>Amount</th><th>Price</th><th>Value</th><th>24h</th><th>PnL 24h</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Powered by CoinGecko API</strong> — market &amp; onchain data
+       (attribution guide followed). Wallet balances read from the Solana RPC.
+       Not financial advice.</p>
+  </footer>
+</body>
+</html>

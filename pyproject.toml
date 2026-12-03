@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xstocks-longtail-desk"
+version = "0.1.0"
+description = "Dashboard comparing Solana tokenized stocks (xStocks/Ondo) and niche high-potential pools, with arbitrage spreads, liquidity depth and Phantom wallet PnL."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["requests>=2.31,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+longtail-desk = "longtail_desk.app:main"
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
