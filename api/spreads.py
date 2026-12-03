@@ -8,4 +8,8 @@ if not os.path.isdir(_backend):
     _backend = os.path.join(os.getcwd(), "backend")
 sys.path.insert(0, _backend)
 
-from longtail_desk.vercel import handler  # noqa: E402,F401
+from longtail_desk.vercel import handler as _VercelHandler  # noqa: E402
+
+
+class handler(_VercelHandler):  # noqa: N801 - Vercel requires this top-level name
+    """Route entrypoint: inherits the shared JSON router from the backend."""
