@@ -2,13 +2,27 @@
 from __future__ import annotations
 
 from .config import Config
-from .http import HttpClient
+from .http import HttpClient, HttpError
+
+# CoinGecko serves Demo keys from the public host and Analyst/Pro keys from the
+# Pro host. A Pro key sent to the public host answers HTTP 400 with error_code
+# 10010 ("please change your root URL ... to pro-api.coingecko.com"). We detect
+# that and retry once against the Pro host so a deployment that only set
+# COINGECKO_API_KEY still works instead of returning empty data.
+PUBLIC_BASE_URL = "https://api.coingecko.com/api/v3"
+PRO_BASE_URL = "https://pro-api.coingecko.com/api/v3"
+
+
+def _is_pro_host_required(exc: Exception) -> bool:
+    msg = str(exc)
+    return "pro-api.coingecko.com" in msg or "10010" in msg
 
 
 class CoinGeckoClient:
     def __init__(self, config: Config, http: HttpClient | None = None) -> None:
         self.config = config
         self.http = http or HttpClient(config.timeout, config.max_retries)
+        self._base_url = config.coingecko_base_url
 
     @property
     def has_key(self) -> bool:
@@ -17,7 +31,7 @@ class CoinGeckoClient:
     @property
     def is_pro(self) -> bool:
         """Analyst/Pro plans are served from the Pro host and need x-cg-pro-api-key."""
-        return "pro-api.coingecko.com" in self.config.coingecko_base_url
+        return "pro-api.coingecko.com" in self._base_url
 
     def _headers(self) -> dict:
         headers = {"Accept": "application/json"}
@@ -27,15 +41,23 @@ class CoinGeckoClient:
         return headers
 
     def _base(self, path: str) -> str:
-        return f"{self.config.coingecko_base_url}{path}"
+        return f"{self._base_url}{path}"
 
     def _onchain(self, path: str) -> str:
         if self.has_key:
-            return f"{self.config.coingecko_base_url}{path}"
+            return f"{self._base_url}{path}"
         return f"{self.config.geckoterminal_base_url}{path.replace('/onchain', '', 1)}"
 
     def _get(self, url: str, params: dict | None = None):
-        return self.http.get_json(url, params=params, headers=self._headers())
+        try:
+            return self.http.get_json(url, params=params, headers=self._headers())
+        except HttpError as exc:
+            # A Pro/Analyst key configured against the public host: switch once.
+            if self.has_key and not self.is_pro and _is_pro_host_required(exc):
+                self._base_url = PRO_BASE_URL
+                url = url.replace(PUBLIC_BASE_URL, PRO_BASE_URL)
+                return self.http.get_json(url, params=params, headers=self._headers())
+            raise
 
     @staticmethod
     def _join(ids) -> str:

@@ -62,3 +62,22 @@ def test_raises_after_retries():
     http = HttpClient(transport=lambda *a: (429, {}), max_retries=1, sleep=lambda _: None)
     with pytest.raises(HttpError):
         CoinGeckoClient(Config(), http).ping()
+
+
+def test_pro_key_on_public_host_retries_on_pro_host():
+    calls = []
+
+    def transport(method, url, data, headers, timeout):
+        calls.append(url)
+        if url.startswith("https://api.coingecko.com"):
+            return 400, {"error_code": 10010, "status": {"error_message":
+                "If you are using Pro API key, please change your root URL from "
+                "api.coingecko.com to pro-api.coingecko.com"}}
+        return 200, {"gecko_says": "(V3) To the Moon!"}
+
+    client = CoinGeckoClient(Config(coingecko_api_key="k"),
+                             HttpClient(transport=transport, sleep=lambda _: None))
+    assert client.ping()["gecko_says"] == "(V3) To the Moon!"
+    assert calls[0].startswith("https://api.coingecko.com")
+    assert calls[1].startswith("https://pro-api.coingecko.com")
+    assert client.is_pro
