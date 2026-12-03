@@ -167,7 +167,11 @@ is server-side only, so it can be hosted publicly without ever exposing it.
 To deploy: import this repo at [vercel.com/new](https://vercel.com/new), keep
 the **Other** framework preset, then add the two environment variables above.
 
-<!-- Live demo (Vercel): add the public URL here after deploy. -->
+**Live demo:** <https://longtail-analytics-kauqi.vercel.app>
+
+The production URL must be publicly reachable: in **Settings → Deployment
+Protection**, turn **Vercel Authentication** off (or set the scope to
+**Standard Protection**) so judges do not hit a Vercel login wall.
 
 ## Attribution
 
