@@ -17,7 +17,8 @@ not in the repo.
 
 | Host | Free? | Fits this app? | Notes |
 | --- | --- | --- | --- |
-| **Hugging Face Spaces (Docker)** | Free, no card | **Yes — recommended** | Runs the `Dockerfile` as-is, supports **Secrets**, gives a public `*.hf.space` URL, sleeps only when idle is not enforced. |
+| **Vercel (Python Functions + static)** | Free, no card | **Yes — used** | `vercel.json` serves `frontend/` statically and builds `api/*.py` as serverless functions; env vars (secret) live in the dashboard. See below. |
+| **Hugging Face Spaces (Docker)** | Paid plan only | Yes (needs PRO) | Runs the `Dockerfile` as-is and supports **Secrets**, but HF now requires a PRO plan to create Docker/Gradio compute Spaces. |
 | **Render (Web Service)** | Free tier | Yes | Use `render.yaml`; the free instance **sleeps after ~15 min idle** (first load slow). Set env vars in the dashboard. |
 | **Koyeb** | Free tier | Yes | One free service; container deploy. |
 | **Fly.io / Railway** | Card / credits | Possible | Not truly free ongoing. |
@@ -48,6 +49,24 @@ not in the repo.
      Analyst quota on public traffic.
 
 Public URL shape: `https://<user>-<space>.hf.space`.
+
+## Vercel (free) — the deployed option
+
+1. Import this repo at <https://vercel.com/new> and keep the **Other** framework preset.
+2. The committed `vercel.json` already: serves `frontend/` as the static output
+   (`outputDirectory`) and builds each file in `api/` as a Python serverless
+   function (`functions`), with `backend/**` bundled into each function.
+3. Add the Environment Variables in the dashboard:
+   - `COINGECKO_API_KEY` — the Analyst/Pro key (mark as **Secret**; server-side only).
+   - `LONGTAIL_USE_MOCK` — `0` for live data.
+   - `COINGECKO_BASE_URL` — `https://pro-api.coingecko.com/api/v3` for a Pro key.
+4. Deploy. Verify: `curl https://<your-url>/api/health` →
+   `{"status":"ok","mode":"live","has_key":true}`.
+
+The Python entrypoints live in `api/*.py`; they re-export the shared
+`BaseHTTPRequestHandler` from `backend/longtail_desk/vercel.py`, so the deployed
+API is the exact same router as the local server and the key is read from the
+environment only (`Config.from_env(dotenv_path=None)`).
 
 ## Alternative: Render (free)
 

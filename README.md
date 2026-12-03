@@ -123,6 +123,8 @@ An ~90s auto-recorded walkthrough with English voiceover (live dashboard):
 
 [`docs/demo/longtail-analytics-demo.mp4`](docs/demo/longtail-analytics-demo.mp4)
 
+▶ **Watch on YouTube:** https://youtu.be/Z_g3FtEjFPY
+
 ## Screenshots
 
 Captured live at `http://127.0.0.1:8787` with `LONGTAIL_USE_MOCK=0` against the
@@ -147,10 +149,25 @@ shown with the 24h PnL summary and tokenized-stock value:
 
 ## Hosting
 
-Free public hosting is evaluated in [`docs/DEPLOY.md`](docs/DEPLOY.md). Short
-version: the key is server-side only, so it can be hosted publicly without ever
-exposing it; **Hugging Face Spaces (Docker)** is the recommended free option
-(either live with the key as a Secret, or a zero-key mock showcase).
+Free public hosting is evaluated in [`docs/DEPLOY.md`](docs/DEPLOY.md). The key
+is server-side only, so it can be hosted publicly without ever exposing it.
+
+**Deployed on Vercel (free tier).** The repo ships a Vercel-ready layout:
+
+- `vercel.json` — serves the static frontend from `frontend/` (via
+  `outputDirectory`) and builds each file in `api/` as a Python serverless
+  function. Framework preset: **Other**.
+- `api/*.py` — one thin function per endpoint, all backed by
+  `backend/longtail_desk` and the same `route()` router the local server uses
+  (see `backend/longtail_desk/vercel.py`).
+- Environment Variables set in the Vercel dashboard:
+  `COINGECKO_API_KEY` (secret) and `LONGTAIL_USE_MOCK=0`. The key is read
+  server-side only and never reaches the browser.
+
+To deploy: import this repo at [vercel.com/new](https://vercel.com/new), keep
+the **Other** framework preset, then add the two environment variables above.
+
+<!-- Live demo (Vercel): add the public URL here after deploy. -->
 
 ## Attribution
 
