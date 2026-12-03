@@ -145,6 +145,13 @@ shown with the 24h PnL summary and tokenized-stock value:
 
 ![Wallet portfolio](docs/screenshots/04-wallet.png)
 
+## Hosting
+
+Free public hosting is evaluated in [`docs/DEPLOY.md`](docs/DEPLOY.md). Short
+version: the key is server-side only, so it can be hosted publicly without ever
+exposing it; **Hugging Face Spaces (Docker)** is the recommended free option
+(either live with the key as a Secret, or a zero-key mock showcase).
+
 ## Attribution
 
 **Powered by CoinGecko.** Market & onchain data by **CoinGecko API**, per the

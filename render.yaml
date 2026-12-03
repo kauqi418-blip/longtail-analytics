@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: xstocks-longtail-desk
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: PYTHONPATH=backend python -m longtail_desk.app
+    envVars:
+      # 1 = offline fixtures (no key needed, safe for a public demo board)
+      - key: LONGTAIL_USE_MOCK
+        value: "1"
+      # 0 + a secret key = live CoinGecko data (set the value in the dashboard)
+      - key: COINGECKO_API_KEY
+        sync: false

@@ -57,5 +57,5 @@ class Config:
             timeout=float(os.environ.get("LONGTAIL_HTTP_TIMEOUT", "20")),
             max_retries=int(os.environ.get("LONGTAIL_HTTP_RETRIES", "3")),
             host=os.environ.get("DESK_HOST", "127.0.0.1"),
-            port=int(os.environ.get("DESK_PORT", "8787")),
+            port=int(os.environ.get("PORT") or os.environ.get("DESK_PORT", "8787")),
         )
